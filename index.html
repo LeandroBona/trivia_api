@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo | APIs com JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="pagina">
+        <header class="cabecalho">
+            <div class="marca">
+                <span class="marca-icone">?</span>
+                <span>QUIZ<span class="marca-destaque"> LAB</span> SENAI<span class="marca-destaque"> API</span></span>
+            </div>
+            <span class="selo">HTML + CSS + JavaScript + APIs</span>
+        </header>
+
+        <main class="cartao">
+
+            <!-- TELA 1: CONFIGURAÇÃO -->
+            <section id="telaInicio" class="tela tela-inicio">
+                <div class="ilustracao">
+                    <span class="bola bola-1">A</span>
+                    <span class="bola bola-2">?</span>
+                    <span class="bola bola-3">B</span>
+                </div>
+
+                <p class="sobretitulo">DESAFIO DE CONHECIMENTOS</p>
+                <h1>Quanto você sabe?</h1>
+                <p class="subtitulo">
+                    Responda perguntas, some pontos e descubra seu resultado.
+                </p>
+
+                <form id="formConfiguracao" class="formulario">
+
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria">
+                            <option value="">Todas as categorias</option>
+                            <option value="9">Conhecimentos gerais</option>
+                            <option value="18">Computação</option>
+                            <option value="15">Videogames</option>
+                            <option value="17">Ciência e natureza</option>
+                            <option value="23">História</option>
+                        </select>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="dificuldade">Dificuldade</label>
+                            <select id="dificuldade">
+                                <option value="">Aleatória</option>
+                                <option value="easy">Fácil</option>
+                                <option value="medium">Média</option>
+                                <option value="hard">Difícil</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="quantidade">Perguntas</label>
+                            <select id="quantidade">
+                                <option value="5">5 perguntas</option>
+                                <option value="10">10 perguntas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="idioma">Idioma</label>
+                        <select id="idioma">
+                            <option value="pt">Português</option>
+                            <option value="en">Inglês</option>
+                        </select>
+                    </div>
+
+                    <button id="botaoIniciar" type="submit" class="botao botao-primario">
+                        Começar o quiz
+                    </button>
+                </form>
+
+                <p id="erroInicio" class="mensagem-erro"></p>
+                <p class="nota">
+                    As questões vêm da Open Trivia DB.
+                    A tradução utiliza uma segunda API.
+                </p>
+            </section>
+
+            <!-- TELA 2: PERGUNTAS -->
+            <section id="telaJogo" class="tela tela-jogo" hidden>
+
+                <div class="linha-placar">
+                    <span id="contadorPerguntas" class="indicador"></span>
+                    <span id="placar" class="indicador indicador-pontos"></span>
+                </div>
+
+                <div id="progresso" class="barra-progresso">
+                    <div id="barraProgresso"></div>
+                </div>
+
+                <p id="categoriaPergunta" class="sobretitulo"></p>
+
+                <h2 id="tituloPergunta">Carregando pergunta...</h2>
+
+                <p id="statusTraducao" class="aviso"></p>
+
+                <div id="alternativas" class="alternativas"></div>
+
+                <p id="feedback" class="feedback"></p>
+
+                <button id="botaoProxima" class="botao botao-primario" hidden>
+                    Próxima pergunta
+                </button>
+            </section>
+
+            <!-- TELA 3: RESULTADO -->
+            <section id="telaResultado" class="tela tela-resultado" hidden>
+
+                <span class="trofeu">★</span>
+
+                <p class="sobretitulo">FIM DA PARTIDA</p>
+
+                <h2>Quiz finalizado!</h2>
+
+                <p id="mensagemResultado" class="subtitulo"></p>
+
+                <div class="bloco-resultado">
+                    <span id="resultadoPontos" class="numero-resultado"></span>
+                    <span class="texto-resultado">respostas corretas</span>
+                </div>
+
+                <p id="percentualResultado" class="percentual"></p>
+
+                <button id="botaoReiniciar" class="botao botao-primario">
+                    Jogar novamente
+                </button>
+            </section>
+
+        </main>
+
+        <footer class="rodape">
+            Projeto didático com Open Trivia DB e MyMemory.
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
