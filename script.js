@@ -449,3 +449,147 @@ async function mostrarPergunta() {
 }
 
 
+// ===========================================
+// VERIFICAR RESPOSTA DO JOGADOR
+// ===========================================
+
+function responder(indiceEscolhido) {
+
+    let acertou =
+        alternativasExibidas[indiceEscolhido].correta;
+
+    let botoes =
+        listaAlternativas.querySelectorAll("button");
+
+    // SOMAR UM PONTO SE ACERTAR
+    if (acertou) {
+        pontuacao++;
+    }
+
+    // DESABILITAR OS BOTÕES
+    botoes.forEach(function(botao, indice) {
+
+        botao.disabled = true;
+
+        if (alternativasExibidas[indice].correta) {
+            botao.classList.add("correta");
+        } else if (indice === indiceEscolhido) {
+            botao.classList.add("incorreta");
+        }
+    });
+
+    feedback.className = acertou
+        ? "feedback certo"
+        : "feedback errado";
+
+    if (acertou) {
+
+        feedback.textContent =
+            "Resposta correta! Você ganhou um ponto.";
+
+    } else {
+
+        let correta = alternativasExibidas.find(
+            function(opcao) {
+                return opcao.correta;
+            }
+        );
+
+        feedback.textContent =
+            "Resposta incorreta! Resposta: " +
+            correta.texto;
+    }
+
+    document.getElementById("placar").textContent =
+        pontuacao + " pontos";
+
+    botaoProxima.hidden = false;
+
+    botaoProxima.textContent =
+        indicePergunta === perguntas.length - 1
+            ? "Ver resultado"
+            : "Próxima pergunta";
+}
+
+
+// ===========================================
+// PRÓXIMA PERGUNTA
+// ===========================================
+
+async function proximaPergunta() {
+
+    indicePergunta++;
+
+    if (indicePergunta < perguntas.length) {
+
+        await mostrarPergunta();
+
+    } else {
+
+        mostrarResultado();
+    }
+}
+
+
+// ===========================================
+// RESULTADO FINAL
+// ===========================================
+
+function mostrarResultado() {
+
+    let porcentagem = Math.round(
+        (pontuacao / perguntas.length) * 100
+    );
+
+    document.getElementById("resultadoPontos").textContent =
+        pontuacao + "/" + perguntas.length;
+
+    document.getElementById("percentualResultado").textContent =
+        "Aproveitamento: " + porcentagem + "%";
+
+    let mensagem;
+
+    if (porcentagem >= 80) {
+
+        mensagem = "Excelente! Você mandou muito bem!";
+
+    } else if (porcentagem >= 50) {
+
+        mensagem = "Muito bem! Continue praticando.";
+
+    } else {
+
+        mensagem = "Tente novamente para melhorar!";
+    }
+
+    document.getElementById("mensagemResultado").textContent =
+        mensagem;
+
+    exibirTela("resultado");
+}
+
+
+// ===========================================
+// EVENTOS DOS BOTÕES
+// ===========================================
+
+// INICIAR
+formConfiguracao.addEventListener(
+    "submit",
+    iniciarJogo
+);
+
+// PRÓXIMA PERGUNTA
+botaoProxima.addEventListener(
+    "click",
+    proximaPergunta
+);
+
+// REINICIAR
+botaoReiniciar.addEventListener("click", function() {
+
+    identificadorPartida++;
+    erroInicio.textContent = "";
+
+    exibirTela("inicio");
+});
